@@ -186,8 +186,9 @@
     **Issues:** [#24](https://github.com/w3c/lws-ucs/issues/24)  
     **Stories:** API Protocol Decoupling
 
-1. <dfn>End-to-End Encryption</dfn> — The protocol shall enable end-to-end encryption of data such that data stored or transmitted is unreadable to anyone except the authorized parties. Even Storage Providers or network intermediaries cannot decrypt the content (only the data owner and intended recipients can). End-to-end encryption should be achievable for data at rest and in transit, using standard algorithms.
+1. <dfn id="req-end-to-end-encryption">End-to-End Encryption</dfn> — The protocol shall enable end-to-end encryption of data such that data stored or transmitted is unreadable to anyone except the authorized parties. Even Storage Providers or network intermediaries cannot decrypt the content (only the data owner and intended recipients can). End-to-end encryption should be achievable for data at rest and in transit, using standard algorithms.
 
+    **Status:** Not addressed by LWS 1.0, beyond transport security.  
     **Issues:** [#4](https://github.com/w3c/lws-ucs/issues/4), [#44](https://github.com/w3c/lws-ucs/issues/44)  
     **Stories:** End-to-End Encryption
 
