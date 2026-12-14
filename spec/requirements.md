@@ -43,8 +43,9 @@
     **Status:** Supported: the specifications define the serializations they use.  
     **Stories:** Data Integration, Personal Information Management
 
-1.  <dfn>Control of Storages</dfn> — An Entity shall be able to control one or more Storages across one or more Storage Providers. A Storage shall have exactly one Controller; this controller may be an abstract entity such as a group, rather than necessarily being an individual person or agent.
+1.  <dfn id="req-storage-control">Storage Control</dfn> — The protocol shall allow an Entity to control one or more Storages across one or more Storage Providers. Each Storage shall have a Storage Controller, which may be an organization or other non-human Entity.
 
+    **Status:** Supported.  
     **Issues:** [#130](https://github.com/w3c/lws-ucs/issues/130)  
     **Stories:** Storage Ownership
 
