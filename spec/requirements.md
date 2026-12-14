@@ -181,8 +181,9 @@
     **Issues:** [#63](https://github.com/w3c/lws-ucs/issues/63), [#106](https://github.com/w3c/lws-ucs/issues/106), [#116](https://github.com/w3c/lws-ucs/issues/116)  
     **Stories:** Sensor Data Sharing
 
-1. <dfn>Loose Coupling of Underlying Protocols</dfn> — The core data access and identity interactions shall be defined abstractly, decoupled from any single transport or encoding. While HTTP(S) is expected, the protocol's semantics must be mappable to alternative or future transports (e.g., gRPC, GraphQL over WebSocket, local IPC) without changing its fundamental model.
+1. <dfn id="req-loose-coupling-of-underlying-protocols">Loose Coupling of Underlying Protocols</dfn> — The core data access and identity interactions shall be defined abstractly, decoupled from any single transport or encoding. While HTTP(S) is expected, the protocol's semantics must be mappable to alternative or future transports (e.g., gRPC, GraphQL over WebSocket, local IPC) without changing its fundamental model.
 
+    **Status:** Not addressed by LWS 1.0: the specifications are bound to HTTP.  
     **Issues:** [#24](https://github.com/w3c/lws-ucs/issues/24)  
     **Stories:** API Protocol Decoupling
 
