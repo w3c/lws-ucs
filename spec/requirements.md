@@ -242,8 +242,9 @@
     **Issues:** [#6](https://github.com/w3c/lws-ucs/issues/6)  
     **Stories:** Timeseries Storage
 
-1. <dfn>Legal Basis Enforcement</dfn> — The protocol shall support associating access control decisions with legal bases or policies. For example, implementers should be able to tag data access rules with specific legal grounds (such as "Consent – GDPR Article 6(1)(a)" or "Contract – GDPR Article 6(1)(b)"), and record these as metadata alongside audit trails.
+1. <dfn id="req-legal-basis-enforcement">Legal Basis Enforcement</dfn> — The protocol shall support associating access control decisions with legal bases or policies. For example, implementers should be able to tag data access rules with specific legal grounds (such as "Consent – GDPR Article 6(1)(a)" or "Contract – GDPR Article 6(1)(b)"), and record these as metadata alongside audit trails.
 
+    **Status:** Afforded: an access grant can state the purpose of access, and enforcing a legal basis is left to implementations.  
     **Issues:** [#80](https://github.com/w3c/lws-ucs/issues/80), [#77](https://github.com/w3c/lws-ucs/issues/77)  
     **Stories:** Legal Grounds Support
 
