@@ -248,8 +248,9 @@
     **Issues:** [#80](https://github.com/w3c/lws-ucs/issues/80), [#77](https://github.com/w3c/lws-ucs/issues/77)  
     **Stories:** Legal Grounds Support
 
-1. <dfn>Profile Interaction UI</dfn> — The protocol shall define a standard method for clients to fetch and display an Entity's profile (e.g., WebID), along with supported actions (follow, message, share), so users can engage seamlessly with contacts.
+1. <dfn id="req-profile-interaction-ui">Profile Interaction UI</dfn> — The protocol shall define a standard method for clients to fetch and display an Entity's profile (e.g., WebID), along with supported actions (follow, message, share), so users can engage seamlessly with contacts.
 
+    **Status:** Not addressed by LWS 1.0: user interfaces are outside the protocol.  
     **Issues:** [#47](https://github.com/w3c/lws-ucs/issues/47), [#48](https://github.com/w3c/lws-ucs/issues/48)  
     **Stories:** WebID Profile Interaction
 
