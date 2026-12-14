@@ -23,8 +23,9 @@
     **Issues:** [#38](https://github.com/w3c/lws-ucs/issues/38), [#102](https://github.com/w3c/lws-ucs/issues/102)  
     **Stories:** Group Sharing
 
-1.  <dfn>Delegation of Control</dfn> — The system shall allow an Entity to delegate control of a Storage to another Entity. Such delegation could be temporary &mdash; i.e., have an expiration date & time &mdash; or permanent &mdash; i.e., have an expiration date of "never" or similar. An Entity shall be able to modify their delegations at a later time, such as by changing expiration or revoking the delegation altogether.
+1.  <dfn id="req-delegation-of-control">Delegation of Control</dfn> — The system shall allow an Entity to delegate control of a Storage to another Entity. Such delegation could be temporary &mdash; i.e., have an expiration date & time &mdash; or permanent &mdash; i.e., have an expiration date of "never" or similar. An Entity shall be able to modify their delegations at a later time, such as by changing expiration or revoking the delegation altogether.
 
+    **Status:** Not addressed by LWS 1.0; identified as open work at the 9 November 2026 WG meeting.  
     **Stories:** Delegation of Control
 
 1. <dfn>Subscribing to resource changes (notifications)</dfn> — The protocol shall provide a mechanism to notify relevant Entities of significant events, such as changes to Resources or updates to access permissions. For example, if access rights on a Resource change or new data is made available, the affected parties can be alerted in a timely manner. Notification delivery may be real-time (e.g., push/SSE) or via queued channels (e.g., email or inbox), respecting user preferences and privacy.
