@@ -237,8 +237,9 @@
     **Issues:** [#31](https://github.com/w3c/lws-ucs/issues/31)  
     **Stories:** Website Creation
 
-1. <dfn>Timeseries Data Support</dfn> — The protocol shall include primitives for storing, querying, and aggregating time series Resources, supporting configurable resolution limits and multidimensional analysis for data like IoT streams or metrics.
+1. <dfn id="req-timeseries-data-support">Timeseries Data Support</dfn> — The protocol shall include primitives for storing, querying, and aggregating time series Resources, supporting configurable resolution limits and multidimensional analysis for data like IoT streams or metrics.
 
+    **Status:** Not addressed by LWS 1.0.  
     **Issues:** [#6](https://github.com/w3c/lws-ucs/issues/6)  
     **Stories:** Timeseries Storage
 
