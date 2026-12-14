@@ -166,8 +166,9 @@
     **Issues:** [#17](https://github.com/w3c/lws-ucs/issues/17), [#65](https://github.com/w3c/lws-ucs/issues/65), [#179](https://github.com/w3c/lws-ucs/issues/179)  
     **Stories:** Context-Aware Access Policies
 
-1.  <dfn>Transfer of Control</dfn> — The protocol shall allow for an Entity to transfer, i.e., irrevocably reassign, control of a Storage to another Entity.
+1.  <dfn id="req-transfer-of-control">Transfer of Control</dfn> — The protocol shall allow for an Entity to transfer, i.e., irrevocably reassign, control of a Storage to another Entity.
 
+    **Status:** Not addressed by LWS 1.0; identified as open work at the 9 November 2026 WG meeting.  
     **Stories:** Delegation of Control
 
 1. <dfn>Scalable Storage Management</dfn> — The protocol shall permit flexible management of an Entity's data across multiple storage units or providers, allowing logical unification of disparate back-ends. Clients should be able to experience a single coherent Storage view even if data is split or migrated across providers, supporting scenarios like jurisdictional partitioning or provider failover.
