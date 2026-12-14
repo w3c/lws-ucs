@@ -198,8 +198,9 @@
     **Issues:** [#18](https://github.com/w3c/lws-ucs/issues/18), [#72](https://github.com/w3c/lws-ucs/issues/72)  
     **Stories:** Large File Uploads, Performant Access Control
 
-1. <dfn>Federated Data Queries</dfn> — The protocol shall support Clients performing queries across multiple Storages (including Federated SPARQL), aggregating and returning results transparently while maintaining each Storage's access controls.
+1. <dfn id="req-federated-data-queries">Federated Data Queries</dfn> — The protocol shall support Clients performing queries across multiple Storages (including Federated SPARQL), aggregating and returning results transparently while maintaining each Storage's access controls.
 
+    **Status:** Not addressed by LWS 1.0.  
     **Issues:** [#88](https://github.com/w3c/lws-ucs/issues/88)  
     **Stories:** Data Integration, SPARQL Queries
 
