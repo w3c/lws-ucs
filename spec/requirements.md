@@ -209,8 +209,9 @@
     **Status:** Not addressed by LWS 1.0.  
     **Stories:** Generic Storage
 
-1. <dfn>Inbox (notifications)</dfn> — The protocol shall provide a mechanism for users (or their agents/applications) to exchange messages or data directly via their Storages in a standardized way, enabling built-in collaboration without relying on external messaging services. For example, a user should be able to send a message, notification, or invite to another user's Storage (with appropriate authorization), and the receiving user's client can retrieve or be alerted to this message.
+1. <dfn id="req-inbox">Inbox (notifications)</dfn> — The protocol shall provide a mechanism for users (or their agents/applications) to exchange messages or data directly via their Storages in a standardized way, enabling built-in collaboration without relying on external messaging services. For example, a user should be able to send a message, notification, or invite to another user's Storage (with appropriate authorization), and the receiving user's client can retrieve or be alerted to this message.
 
+    **Status:** Not addressed by LWS 1.0, except inboxes for access requests and grants, covered by Access Requests and Grants.  
     **Issues:** [#22](https://github.com/w3c/lws-ucs/issues/22), [#99](https://github.com/w3c/lws-ucs/issues/99)  
     **Stories:** Universal Communication
 
