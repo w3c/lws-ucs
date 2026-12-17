@@ -23,8 +23,9 @@
     **Issues:** [#38](https://github.com/w3c/lws-ucs/issues/38), [#102](https://github.com/w3c/lws-ucs/issues/102)  
     **Stories:** Group Sharing
 
-1.  <dfn>Delegation of Control</dfn> — The system shall allow an Entity to delegate control of a Storage to another Entity. Such delegation could be temporary &mdash; i.e., have an expiration date & time &mdash; or permanent &mdash; i.e., have an expiration date of "never" or similar. An Entity shall be able to modify their delegations at a later time, such as by changing expiration or revoking the delegation altogether.
+1.  <dfn id="req-delegation-of-control">Delegation of Control</dfn> — The system shall allow an Entity to delegate control of a Storage to another Entity. Such delegation could be temporary &mdash; i.e., have an expiration date & time &mdash; or permanent &mdash; i.e., have an expiration date of "never" or similar. An Entity shall be able to modify their delegations at a later time, such as by changing expiration or revoking the delegation altogether.
 
+    **Status:** Not addressed by LWS 1.0; identified as open work at the 9 November 2026 WG meeting.  
     **Stories:** Delegation of Control
 
 1. <dfn>Subscribing to resource changes (notifications)</dfn> — The protocol shall provide a mechanism to notify relevant Entities of significant events, such as changes to Resources or updates to access permissions. For example, if access rights on a Resource change or new data is made available, the affected parties can be alerted in a timely manner. Notification delivery may be real-time (e.g., push/SSE) or via queued channels (e.g., email or inbox), respecting user preferences and privacy.
@@ -37,8 +38,9 @@
     **Issues:** [#40](https://github.com/w3c/lws-ucs/issues/40), [#92](https://github.com/w3c/lws-ucs/issues/92)  
     **Stories:** Backend Service Integration
 
-1. <dfn>Serialization Format</dfn> — The protocol shall make it possible for data in a Storage to be serialized in a known format.
+1. <dfn id="req-serialization-format">Serialization Format</dfn> — The protocol shall make it possible for data in a Storage to be serialized in a known format.
 
+    **Status:** Supported: the specifications define the serializations they use.  
     **Stories:** Data Integration, Personal Information Management
 
 1.  <dfn>Control of Storages</dfn> — An Entity shall be able to control one or more Storages across one or more Storage Providers. A Storage shall have exactly one Controller; this controller may be an abstract entity such as a group, rather than necessarily being an individual person or agent.
@@ -46,18 +48,21 @@
     **Issues:** [#130](https://github.com/w3c/lws-ucs/issues/130)  
     **Stories:** Storage Ownership
 
-1. <dfn>Self-Descriptive and Discoverable APIs</dfn> — The protocol shall include means by which Services can discover a Storage's available capabilities and uniformly navigate its data and access control interfaces. This way, Services can store, read, update, and delete their data within user-managed Storages, so that Users retain ownership of data and sovereignty over app-generated content. This might be achieved via hypermedia controls or standard descriptors in responses (e.g., JSON-LD links indicating available actions or endpoints). Servers should provide a discoverable description of their supported protocol versions, extensions, and features.
+1.  <dfn id="req-discovery">Discovery</dfn> — The protocol shall allow Applications to discover a Storage's capabilities and services and to navigate its Resources without prior knowledge of the server, so that Applications work with any conforming Storage Provider. Servers should provide a discoverable description of their supported protocol versions, extensions, and features.
 
+    **Status:** Supported. Not addressed by LWS 1.0: a description of supported protocol versions, extensions and features (under discussion in [w3c/lws-protocol#291](https://github.com/w3c/lws-protocol/issues/291)).  
     **Issues:** [#12](https://github.com/w3c/lws-ucs/issues/12), [#21](https://github.com/w3c/lws-ucs/issues/21), [#70](https://github.com/w3c/lws-ucs/issues/70), [#120](https://github.com/w3c/lws-ucs/issues/120)  
     **Stories:** Storage Description and Discovery, Bring-Your-Own-Data Apps
 
-1.  <dfn>Use of Service Providers</dfn> — The protocol shall provide a mechanism by which Entities can delegate some functions to trusted Service Providers. Some interactions might further require a trust relationship between Service Providers and Entities. This should not impede the ability of an Entity to operate or self-host such a service. Also note that trust relationships are not transitive, in the sense that if an Entity trusts a Service Provider, e.g. an Identity Provider, no other Service Provider the Entity interacts with, e.g. a Storage Provider, is under any obligation to trust said Identity Provider.
+1.  <dfn id="req-service-independence-and-trust">Service Independence and Trust</dfn> — The protocol shall allow Entities to use independent Service Providers for identity, authorization, and storage, including self-hosted ones. The protocol shall afford Storage Providers the choice of which Identity Providers they trust, and trust shall not be transitive between Service Providers.
 
-    **Issues:** [#127](https://github.com/w3c/lws-ucs/issues/127)  
+    **Status:** Supported.  
+    **Issues:** [#127](https://github.com/w3c/lws-ucs/issues/127), [#129](https://github.com/w3c/lws-ucs/issues/129)  
     **Stories:** Trust Mechanism for Storage Providers
 
-1. <dfn>Storage Portability</dfn> — The protocol shall allow for an Entity to port, i.e., copy, move, or transfer, the entire contents of a Storage from one Storage Provider to another. Once a move or transfer is complete, at the Entity's choice, the initial Storage Provider can be freed from any responsibility related to the Storage.
+1.  <dfn id="req-storage-portability">Storage Portability</dfn> — The protocol shall allow the Storage Controller to copy the entire contents of a Storage, including Resource metadata and Container structure, to another Storage Provider using standard protocol operations.
 
+    **Status:** Afforded. Not addressed by LWS 1.0: moving or transferring a Storage so that the original Storage Provider is released from responsibility for it. The WG expects to cover portability in a separate Note.  
     **Issues:** [#140](https://github.com/w3c/lws-ucs/issues/140)  
     **Stories:** Portable Storage
 
@@ -133,8 +138,9 @@
           Host: <my-pod-server>
           ```
 
-1. <dfn>Profile Management</dfn> — The protocol shall support Entities having multiple distinct Profiles (e.g., "work" vs. "personal"), each with its own identifiers, metadata namespaces and access-control rules, so that data can be selectively shared under different personas.
+1. <dfn id="req-profile-management">Profile Management</dfn> — The protocol shall support Entities having multiple distinct Profiles (e.g., "work" vs. "personal"), each with its own identifiers, metadata namespaces and access-control rules, so that data can be selectively shared under different personas.
 
+    **Status:** Not addressed by LWS 1.0.  
     **Stories:** Profile Sharing
 
 1. <dfn>Access Request Handling</dfn> — The protocol shall enable an Entity to easily request access to a Resource they are currently not authorized to access, and allow the Resource owner (or controller) to easily review and grant or deny such requests. There shall be a standard way for a requester to signal a desire for access, and for the owner to be notified and respond. This will ensure that data owners can easily share particular data upon request without preemptively granting broad access.
@@ -149,8 +155,9 @@
     **Issues:** [#141](https://github.com/w3c/lws-ucs/issues/141), [#81](https://github.com/w3c/lws-ucs/issues/81)  
     **Stories:** Consent-Based Sharing
 
-1. <dfn>Data Integrity Verification</dfn> — The protocol shall incorporate mechanisms to ensure and verify the integrity of stored data. Authorized Entities SHOULD be able to detect whether data has been tampered with or corrupted (whether at rest or in transit). For example, the system may use cryptographic hashes, signatures, and/or checksums such that clients can confirm that a Resource retrieved from Storage is exactly as originally stored by the owner.
+1. <dfn id="req-data-integrity-verification">Data Integrity Verification</dfn> — The protocol shall incorporate mechanisms to ensure and verify the integrity of stored data. Authorized Entities SHOULD be able to detect whether data has been tampered with or corrupted (whether at rest or in transit). For example, the system may use cryptographic hashes, signatures, and/or checksums such that clients can confirm that a Resource retrieved from Storage is exactly as originally stored by the owner.
 
+    **Status:** Not addressed by LWS 1.0, beyond entity tags and transport security.  
     **Issues:**   
     **Stories:** Legal Reporting
 
@@ -159,27 +166,18 @@
     **Issues:** [#17](https://github.com/w3c/lws-ucs/issues/17), [#65](https://github.com/w3c/lws-ucs/issues/65), [#179](https://github.com/w3c/lws-ucs/issues/179)  
     **Stories:** Context-Aware Access Policies
 
-1. <dfn>Trusted Identity Providers</dfn> — The protocol shall enable Storage Providers to establish trust relationships with Identity Providers of their choosing, rather than blindly accepting any identity source (though such blind acceptance SHOULD also be a configurable option). Trust is non-transitive: a Storage does not inherit trust relationships; it only accepts credentials from IdPs it is configured to trust (which might be or include a wildcard, e.g., for website content intended for general consumption).
-
-    **Issues:** [#129](https://github.com/w3c/lws-ucs/issues/129)  
-    **Stories:** Trust Mechanism for Storage Providers
-
 1.  <dfn>Transfer of Control</dfn> — The protocol shall allow for an Entity to transfer, i.e., irrevocably reassign, control of a Storage to another Entity.
 
     **Stories:** Delegation of Control
-
-1. <dfn>Resumable Large Data Transfers</dfn> — The protocol shall support efficient handling of large files and data streams, including the ability to resume interrupted uploads/downloads. This ensures that network or server interruptions do not force restarting an entire transfer, improving reliability for big file operations. Note that supporting resumption for query-generated datasets may require large local storage, which may mean that resumption is not supported for all deployments.
-
-    **Issues:** [#18](https://github.com/w3c/lws-ucs/issues/18)  
-    **Stories:** Large File Uploads
 
 1. <dfn>Scalable Storage Management</dfn> — The protocol shall permit flexible management of an Entity's data across multiple storage units or providers, allowing logical unification of disparate back-ends. Clients should be able to experience a single coherent Storage view even if data is split or migrated across providers, supporting scenarios like jurisdictional partitioning or provider failover.
 
     **Issues:** [#110](https://github.com/w3c/lws-ucs/issues/110), [#136](https://github.com/w3c/lws-ucs/issues/136)  
     **Stories:** Storage Flexibility
 
-1. <dfn>View-Based Data Sharing</dfn> — The protocol shall enable Controllers to define and expose derived "views" of a Resource (e.g., filtered, aggregated, or redacted subsets) such that recipients see only the authorized slice without duplicating the underlying data.
+1. <dfn id="req-view-based-data-sharing">View-Based Data Sharing</dfn> — The protocol shall enable Controllers to define and expose derived "views" of a Resource (e.g., filtered, aggregated, or redacted subsets) such that recipients see only the authorized slice without duplicating the underlying data.
 
+    **Status:** Not addressed by LWS 1.0.  
     **Issues:** [#63](https://github.com/w3c/lws-ucs/issues/63), [#106](https://github.com/w3c/lws-ucs/issues/106), [#116](https://github.com/w3c/lws-ucs/issues/116)  
     **Stories:** Sensor Data Sharing
 
@@ -188,23 +186,27 @@
     **Issues:** [#24](https://github.com/w3c/lws-ucs/issues/24)  
     **Stories:** API Protocol Decoupling
 
-1. <dfn>End-to-End Encryption</dfn> — The protocol shall enable end-to-end encryption of data such that data stored or transmitted is unreadable to anyone except the authorized parties. Even Storage Providers or network intermediaries cannot decrypt the content (only the data owner and intended recipients can). End-to-end encryption should be achievable for data at rest and in transit, using standard algorithms.
+1. <dfn id="req-end-to-end-encryption">End-to-End Encryption</dfn> — The protocol shall enable end-to-end encryption of data such that data stored or transmitted is unreadable to anyone except the authorized parties. Even Storage Providers or network intermediaries cannot decrypt the content (only the data owner and intended recipients can). End-to-end encryption should be achievable for data at rest and in transit, using standard algorithms.
 
+    **Status:** Not addressed by LWS 1.0, beyond transport security.  
     **Issues:** [#4](https://github.com/w3c/lws-ucs/issues/4), [#44](https://github.com/w3c/lws-ucs/issues/44)  
     **Stories:** End-to-End Encryption
 
-1. <dfn>Performance and Scalability</dfn> — The protocol and its implementations shall be designed for high performance at scale. Access control checks and data operations should incur minimal overhead, and the design should allow batching, caching, and distributed/clustered deployments to meet typical web performance needs.
+1.  <dfn id="req-performance-and-scalability">Performance and Scalability</dfn> — The protocol shall support partial retrieval of large Resources, so that interrupted downloads can be resumed, and shall afford caching and conditional requests. It shall not preclude distributed or clustered deployments.
 
-    **Issues:** [#72](https://github.com/w3c/lws-ucs/issues/72)  
-    **Stories:** Performant Access Control
+    **Status:** Supported: partial retrieval and conditional requests. Afforded: caching and distributed deployments. Not addressed by LWS 1.0: resumable uploads.  
+    **Issues:** [#18](https://github.com/w3c/lws-ucs/issues/18), [#72](https://github.com/w3c/lws-ucs/issues/72)  
+    **Stories:** Large File Uploads, Performant Access Control
 
-1. <dfn>Federated Data Queries</dfn> — The protocol shall support Clients performing queries across multiple Storages (including Federated SPARQL), aggregating and returning results transparently while maintaining each Storage's access controls.
+1. <dfn id="req-federated-data-queries">Federated Data Queries</dfn> — The protocol shall support Clients performing queries across multiple Storages (including Federated SPARQL), aggregating and returning results transparently while maintaining each Storage's access controls.
 
+    **Status:** Not addressed by LWS 1.0.  
     **Issues:** [#88](https://github.com/w3c/lws-ucs/issues/88)  
     **Stories:** Data Integration, SPARQL Queries
 
-1. <dfn>Resource Versioning</dfn> — The protocol shall support maintaining and retrieving previous versions of Resources. Authorized Entities should be able to recover or inspect earlier versions of data (including metadata and access control states) to enable modification audits and change reversion, including recovery from accidental deletions. This helps ensure data durability and traceability over time.
+1. <dfn id="req-resource-versioning">Resource Versioning</dfn> — The protocol shall support maintaining and retrieving previous versions of Resources. Authorized Entities should be able to recover or inspect earlier versions of data (including metadata and access control states) to enable modification audits and change reversion, including recovery from accidental deletions. This helps ensure data durability and traceability over time.
 
+    **Status:** Not addressed by LWS 1.0.  
     **Stories:** Generic Storage
 
 1. <dfn>Inbox (notifications)</dfn> — The protocol shall provide a mechanism for users (or their agents/applications) to exchange messages or data directly via their Storages in a standardized way, enabling built-in collaboration without relying on external messaging services. For example, a user should be able to send a message, notification, or invite to another user's Storage (with appropriate authorization), and the receiving user's client can retrieve or be alerted to this message.
@@ -212,41 +214,48 @@
     **Issues:** [#22](https://github.com/w3c/lws-ucs/issues/22), [#99](https://github.com/w3c/lws-ucs/issues/99)  
     **Stories:** Universal Communication
 
-1. <dfn>Personal Data Projection</dfn> — The protocol shall provide a mechanism to support automatic transformation (projection) of personal data in formats consumable by non-LWS applications (e.g., JSON, vCard), without duplicating underlying resources, to prevent data silos and provide compatibility and interoperability with existing Web standards. (This may also apply to converting from one LWS data schema or structure to another, for interoperability across LWS applications.)
+1. <dfn id="req-personal-data-projection">Personal Data Projection</dfn> — The protocol shall provide a mechanism to support automatic transformation (projection) of personal data in formats consumable by non-LWS applications (e.g., JSON, vCard), without duplicating underlying resources, to prevent data silos and provide compatibility and interoperability with existing Web standards. (This may also apply to converting from one LWS data schema or structure to another, for interoperability across LWS applications.)
 
+    **Status:** Not addressed by LWS 1.0.  
     **Issues:** [#2](https://github.com/w3c/lws-ucs/issues/2)  
     **Stories:** Personal Information Management
 
-1.  <dfn>Auditable Trail</dfn> — The protocol shall make it possible for an authorized Entity to access an auditable log of all access requests and grants to Resources and all read/write/delete of Resources. This log shall include verifiable receipts or acknowledgements when Resources (such as digital goods) are created, modified, delivered, or accessed, ensuring publishers can confirm successful delivery or consumption.
+1.  <dfn id="req-auditable-trail">Auditable Trail</dfn> — The protocol shall make it possible for an authorized Entity to access an auditable log of all access requests and grants to Resources and all read/write/delete of Resources. This log shall include verifiable receipts or acknowledgements when Resources (such as digital goods) are created, modified, delivered, or accessed, ensuring publishers can confirm successful delivery or consumption.
 
+    **Status:** Not addressed by LWS 1.0.  
     **Issues:** [#84](https://github.com/w3c/lws-ucs/issues/84), [#85](https://github.com/w3c/lws-ucs/issues/85)
     **Stories:** Administrative Assistant, Legal Reporting, Health Record Access, Digital Goods Delivery
 
-1. <dfn>Offline Access and Synchronization</dfn> — The protocol shall allow Entities to access and modify data even when disconnected from the network, with local changes synchronized to the online Storage once connectivity is restored. This includes providing strong guarantees against data corruption and robust conflict resolution to ensure data consistency after offline edits.
+1.  <dfn id="req-concurrency-and-offline-use">Concurrency and Offline Use</dfn> — The protocol shall support detecting concurrent changes, so that updates do not silently overwrite one another, and partial updates to Resources. Together with Notifications, this shall afford Applications that work offline and synchronize safely on reconnection.
 
-    **Stories:** Offline Data Access, Storage Listening
+    **Status:** Supported: detecting concurrent changes and partial updates. Afforded: offline use and synchronization. Not addressed by LWS 1.0: locking and automatic merging of concurrent edits.  
+    **Issues:** [#146](https://github.com/w3c/lws-ucs/issues/146)  
+    **Stories:** Semantic Collaboration, Offline Data Access, Storage Listening
 
 1. <dfn>Self-Describing Website Publication</dfn> — The protocol shall support publication of self-describing websites with persistent URIs directly from a Storage, enabling durable, interoperable content hosting.
 
     **Issues:** [#31](https://github.com/w3c/lws-ucs/issues/31)  
     **Stories:** Website Creation
 
-1. <dfn>Collaborative Editing</dfn> — The protocol shall define optional mechanisms (e.g., locking, optimistic concurrency, CRDT-based merges) to allow multiple Entities to co-author or edit the same Resource concurrently, with built-in conflict detection and resolution.
-
-    **Issues:** [#146](https://github.com/w3c/lws-ucs/issues/146)  
-    **Stories:** Semantic Collaboration
-
 1. <dfn>Timeseries Data Support</dfn> — The protocol shall include primitives for storing, querying, and aggregating time series Resources, supporting configurable resolution limits and multidimensional analysis for data like IoT streams or metrics.
 
     **Issues:** [#6](https://github.com/w3c/lws-ucs/issues/6)  
     **Stories:** Timeseries Storage
 
-1. <dfn>Legal Basis Enforcement</dfn> — The protocol shall support associating access control decisions with legal bases or policies. For example, implementers should be able to tag data access rules with specific legal grounds (such as "Consent – GDPR Article 6(1)(a)" or "Contract – GDPR Article 6(1)(b)"), and record these as metadata alongside audit trails.
+1. <dfn id="req-legal-basis-enforcement">Legal Basis Enforcement</dfn> — The protocol shall support associating access control decisions with legal bases or policies. For example, implementers should be able to tag data access rules with specific legal grounds (such as "Consent – GDPR Article 6(1)(a)" or "Contract – GDPR Article 6(1)(b)"), and record these as metadata alongside audit trails.
 
+    **Status:** Afforded: an access grant can state the purpose of access, and enforcing a legal basis is left to implementations.  
     **Issues:** [#80](https://github.com/w3c/lws-ucs/issues/80), [#77](https://github.com/w3c/lws-ucs/issues/77)  
     **Stories:** Legal Grounds Support
 
-1. <dfn>Profile Interaction UI</dfn> — The protocol shall define a standard method for clients to fetch and display an Entity's profile (e.g., WebID), along with supported actions (follow, message, share), so users can engage seamlessly with contacts.
+1. <dfn id="req-profile-interaction-ui">Profile Interaction UI</dfn> — The protocol shall define a standard method for clients to fetch and display an Entity's profile (e.g., WebID), along with supported actions (follow, message, share), so users can engage seamlessly with contacts.
 
+    **Status:** Not addressed by LWS 1.0: user interfaces are outside the protocol.  
     **Issues:** [#47](https://github.com/w3c/lws-ucs/issues/47), [#48](https://github.com/w3c/lws-ucs/issues/48)  
     **Stories:** WebID Profile Interaction
+
+1.  <dfn id="req-resource-metadata">Resource Metadata</dfn> — The protocol shall allow any Entity that can read a Resource to also read its metadata, and shall allow authorized Entities to manage that metadata separately from the Resource's content. The protocol shall distinguish metadata maintained by the Storage from metadata provided by Entities, and shall prevent Entities from overwriting the former.
+
+    **Status:** Supported.  
+    **Issues:** [#94](https://github.com/w3c/lws-ucs/issues/94), [#87](https://github.com/w3c/lws-ucs/issues/87)  
+    **Stories:** Resource Annotation, Generic Storage
